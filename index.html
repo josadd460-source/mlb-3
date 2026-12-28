@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Squad Auction</title>
+<meta name="claude:search" content="Squad Auction is a two-player baseball auction game. Players bid on all-time MLB player seasons from a fixed budget, or pay the other person to take a bad one, until each has a team of ten. Dark ballpark look with a big white baseball card in the middle. Also: bidding game, draft game, squad builder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-online="1">
+<main id="home">
+  <header class="hero">
+    <svg viewBox="0 0 800 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2350"/><stop offset=".6" stop-color="#8a4470"/><stop offset="1" stop-color="#f08a5d"/></linearGradient>
+        <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c7a48"/><stop offset="1" stop-color="#1c5a37"/></linearGradient>
+      </defs>
+      <path fill="url(#sky)" d="M0 0h800v230H0z"/>
+      <path fill="#3a2a55" d="M0 150q170-38 300-20v80H0zM800 150q-170-38-300-20v80h300z"/>
+      <path fill="#56406f" d="M0 176q170-30 300-14v40H0zM800 176q-170-30-300-14v40h300z"/>
+      <g fill="#251c3d"><path d="M118 40h7v130h-7zM675 40h7v130h-7zM262 66h5v80h-5zM533 66h5v80h-5z"/><path d="M84 18h75v34H84zM641 18h75v34h-75zM240 50h50v24h-50zM510 50h50v24h-50z"/></g>
+      <g fill="#fff3c9"><path d="M90 23h13v10H90zM108 23h13v10h-13zM126 23h13v10h-13zM143 23h11v10h-11zM90 38h13v9H90zM108 38h13v9h-13zM126 38h13v9h-13zM143 38h11v9h-11zM647 23h13v10h-13zM665 23h13v10h-13zM683 23h13v10h-13zM700 23h11v10h-11zM647 38h13v9h-13zM665 38h13v9h-13zM683 38h13v9h-13zM700 38h11v9h-11z"/><path d="M245 55h11v6h-11zM260 55h11v6h-11zM275 55h10v6h-10zM245 64h11v6h-11zM260 64h11v6h-11zM275 64h10v6h-10zM515 55h11v6h-11zM530 55h11v6h-11zM545 55h10v6h-10zM515 64h11v6h-11zM530 64h11v6h-11zM545 64h10v6h-10z"/></g>
+      <path fill="#123d2b" d="M0 196q400-44 800 0v40H0z"/><path fill="#f5c542" d="M0 194q400-44 800 0v4q-400-44-800 0z"/>
+      <path fill="url(#gr)" d="M0 222q400-36 800 0v118H0z"/>
+      <g fill="#fff" opacity=".06"><path d="M60 218h90L20 340h-140zM250 206h80l-60 134H130zM430 204h80l120 136H480zM620 212h90l210 128H760z"/></g>
+      <path fill="#b9653c" d="M400 224q150 14 232 72L520 340H280L168 296q82-58 232-72z"/>
+      <path fill="#2c7a48" d="M400 244l122 54-90 42h-64l-90-42z"/>
+      <ellipse cx="400" cy="294" rx="30" ry="9" fill="#cf7a4d"/><path fill="#fff" d="M390 291h20v4h-20zM391 240l9-4 9 4-9 4zM515 298l10-5 10 5-10 5zM265 298l10-5 10 5-10 5z"/>
+    </svg>
+    <h1>Squad Auction</h1>
+  </header>
+  <div class="wrap">
+    <p class="lede">Two players, one budget each. Build a team of ten from baseball's best and worst seasons, or pay the other person to take the bad ones.</p>
+    <p id="msg" role="status"></p>
+    <section id="online" class="panels">
+      <div class="full"><label for="name">Your name</label><input id="name" maxlength="16" autocomplete="nickname"></div>
+      <form id="joinForm"><h2>Join a game</h2>
+        <label for="code">5-letter code</label><input id="code" maxlength="5" autocapitalize="characters" autocomplete="off" spellcheck="false">
+        <div class="row"><button class="go" id="joinBtn">Join</button><button type="button" id="watchBtn">Watch</button></div>
+      </form>
+      <form id="makeForm"><h2>Make a game</h2>
+        <label for="budget">Budget each: <b>$<span id="budgetOut">30</span></b></label><input id="budget" type="range" min="5" max="100" value="30">
+        <label class="tick"><input id="timer" type="checkbox"> 20-second turn timer</label>
+        <label class="tick"><input id="pub" type="checkbox"> Show in the public list</label>
+        <button class="go" id="makeBtn">Make game</button>
+      </form>
+      <div class="full"><h2>Public games</h2><ul id="list"></ul></div>
+    </section>
+    <section class="panels"><form id="localForm" class="full"><h2>Play on this phone</h2>
+      <p>Sit together and pass it back and forth.</p>
+      <div class="two"><div><label for="n1">Player 1</label><input id="n1" maxlength="16" autocomplete="off"></div><div><label for="n2">Player 2</label><input id="n2" maxlength="16" autocomplete="off"></div></div>
+      <label for="lbudget">Budget each: <b>$<span id="lbudgetOut">30</span></b></label><input id="lbudget" type="range" min="5" max="100" value="30">
+      <label class="tick"><input id="ltimer" type="checkbox"> 20-second turn timer</label>
+      <button class="go" id="localBtn">Start</button>
+    </form></section>
+    <details><summary>How to play</summary><ul>
+      <li>Twenty player seasons come up one at a time, two for each position: P, C, 1B, 2B, 3B, SS, LF, CF, RF and DH. You never see what's next.</li>
+      <li>You take turns opening. The opener picks one: <b>bid to get</b> the player, or <b>pay to get rid of</b> him.</li>
+      <li><b>Bid to get:</b> raise or pass. When someone passes, the high bidder pays and gets him.</li>
+      <li><b>Pay to get rid of:</b> the other person takes him and the cash, or offers you more to take him instead. It goes back and forth until someone takes him.</li>
+      <li>If the other person can't go higher, it ends right there.</li>
+      <li>If you're at $0 on your turn to open, the other player opens. If you're both at $0, the opener gets him free.</li>
+      <li>You can win both players at a position, but that can leave you short somewhere else.</li>
+      <li>Once your team has ten, the other person gets the rest for free.</li>
+      <li>When you win a 2B/SS, you pick his spot. You can switch it until the game ends.</li>
+      <li>With the timer on, running out means a $1 bid if you're opening, a pass if you're bidding, or taking the player if you're being paid.</li>
+      <li>No points. Compare teams at the end and argue about it.</li></ul></details>
+  </div>
+</main>
+<main id="game" class="wrap" hidden></main>
+<div id="toast" role="alert"></div>
+<script src="cards.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
